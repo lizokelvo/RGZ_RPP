@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Операции{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Операции пользователя</h2>
+
+    <div class="budget-box">
+        <div>
+            <div class="label">Бюджет на {{ month }}</div>
+            {% if budget is not none %}
+                <div class="value">{{ budget }} {{ currency }}</div>
+            {% else %}
+                <div class="value">не установлен</div>
+            {% endif %}
+        </div>
+        <div>
+            <a href="{{ url_for('budget') }}">{{ 'изменить' if budget is not none else 'установить' }}</a>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <form method="get" action="{{ url_for('operations') }}">
+            <label>Валюта:
+                <select name="currency" onchange="this.form.submit()">
+                    <option value="RUB" {% if currency == 'RUB' %}selected{% endif %}>RUB — рубль</option>
+                    <option value="USD" {% if currency == 'USD' %}selected{% endif %}>USD — доллар</option>
+                    <option value="EUR" {% if currency == 'EUR' %}selected{% endif %}>EUR — евро</option>
+                </select>
+            </label>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+            <tr><th>Дата</th><th>Тип</th><th>Сумма ({{ currency }})</th></tr>
+        </thead>
+        <tbody>
+            {% for op in operations %}
+                <tr>
+                    <td>{{ op.date }}</td>
+                    <td>
+                        {% if op.type_operation == 'income' %}
+                            <span class="badge income">Доход</span>
+                        {% else %}
+                            <span class="badge expense">Расход</span>
+                        {% endif %}
+                    </td>
+                    <td class="amount {{ op.type_operation }}">
+                        {{ '+' if op.type_operation == 'income' else '−' }}{{ op.sum }}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="3" style="text-align:center;color:var(--muted)">Операций пока нет</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

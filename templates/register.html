@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block body %}
+<div class="auth">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+        {% endif %}
+    {% endwith %}
+    <div class="card">
+        <h2>Регистрация</h2>
+        <form method="post" action="{{ url_for('reg') }}">
+            <div class="field">
+                <label>Логин</label>
+                <input type="text" name="login" placeholder="Введите логин" required>
+            </div>
+            <div class="field">
+                <label>Пароль</label>
+                <input type="password" name="password" placeholder="Введите пароль" required>
+            </div>
+            <button class="btn full" type="submit">Зарегистрироваться</button>
+        </form>
+        <p class="hint">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p>
+    </div>
+</div>
+{% endblock %}

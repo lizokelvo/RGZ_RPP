@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Бюджет на месяц{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Установка бюджета на месяц</h2>
+    <p style="color:var(--muted); margin-top:-8px;">Текущий месяц: <strong>{{ month }}</strong></p>
+    <form method="post" action="{{ url_for('budget') }}">
+        <div class="field">
+            <label>Сумма бюджета (руб.)</label>
+            <input type="number" step="0.01" min="0" name="amount"
+                   value="{{ current_amount if current_amount is not none else '' }}"
+                   placeholder="Например, 50000" required>
+        </div>
+        <button class="btn" type="submit">Сохранить бюджет</button>
+    </form>
+</div>
+{% endblock %}
